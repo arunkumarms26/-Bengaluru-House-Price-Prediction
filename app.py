@@ -22,4 +22,10 @@ if st.button("🔮 Predict Price"):
         'balcony': balcony
     }])
     price = model.predict(input_df)[0]
-    st.success(f"💰 Price: {price:.2f} Lakhs")
+    bhk = int(size.split()[0])
+    if total_sqft < bhk * 300:
+        st.warning(f"⚠️ {total_sqft} sqft is too small for a {bhk} BHK. Please enter a larger area.")
+    elif price <= 0:
+        st.warning("⚠️ Unable to predict price for this combination. Please try different values.")
+    else:
+        st.success(f"💰 Price: {price:.2f} Lakhs")
