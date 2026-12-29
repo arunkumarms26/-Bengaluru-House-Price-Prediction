@@ -1,50 +1,25 @@
-
 import streamlit as st
-import joblib
+import pickle
 import pandas as pd
-st.set_page_config(
-    page_title="Bengaluru House Price Prediction",
-    page_icon="🏠",
-    layout="centered"
-)
 
-# Load model
-model = joblib.load("house_price_model.pkl")
+model = pickle.load(open('model.pkl', 'rb'))
+df = pd.read_csv('bengaluru_house_prices.csv')
 
-# App title
 st.title("🏠 Bengaluru House Price Prediction")
-st.write("Enter house details to predict the price.")
 
-# House details
-st.subheader("Enter House Details")
+location = st.selectbox("📍 Location", sorted(df['location'].dropna().unique()))
+size = st.selectbox("🛏️ Size", sorted(df['size'].dropna().unique()))
+total_sqft = st.number_input("📐 Total Sqft", min_value=300, value=1000)
+bath = st.number_input("🚿 Bath", min_value=1, value=2)
+balcony = st.number_input("🌿 Balcony", min_value=0, value=1)
 
-area_type = st.selectbox(
-    "Area Type",
-    ["Super built-up Area", "Built-up Area", "Plot Area", "Carpet Area"]
-)
-
-availability = st.text_input("Availability", "Ready To Move")
-location = st.text_input("Location", "Whitefield")
-size = st.number_input("BHK", min_value=1, max_value=10, value=2)
-total_sqft = st.number_input("Total Square Feet", min_value=300, value=1200)
-bath = st.number_input("Bathrooms", min_value=1, max_value=10, value=2)
-balcony = st.number_input("Balconies", min_value=0, max_value=5, value=1)
-society = st.text_input("Society (optional)", "")
-
-# Prediction
-if st.button("Predict House Price"):
-
-    input_data = pd.DataFrame([{
-        "area_type": area_type,
-        "availability": availability,
-        "location": location,
-        "size": size,
-        "society": society if society.strip() else None,
-        "total_sqft": total_sqft,
-        "bath": bath,
-        "balcony": balcony
+if st.button("🔮 Predict Price"):
+    input_df = pd.DataFrame([{
+        'location': location,
+        'size': int(size.split()[0]),
+        'total_sqft': total_sqft,
+        'bath': bath,
+        'balcony': balcony
     }])
-
-    prediction = model.predict(input_data)[0]
-
-    st.success(f"Estimated House Price: ₹{prediction:.2f} Lakhs")
+    price = model.predict(input_df)[0]
+    st.success(f"💰 Price: {price:.2f} Lakhs")
