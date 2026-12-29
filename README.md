@@ -1,10 +1,14 @@
 # 🏠 Bengaluru House Price Prediction
 
-A Machine Learning web application that predicts house prices in Bengaluru based on location, BHK, total square feet, and number of bathrooms.
+A Machine Learning web application that predicts house prices in Bengaluru based on location, BHK, total square feet, bathrooms, and balcony.
+
+## 🚀 Live Demo
+
+👉 https://arun26-house-price-predictor.streamlit.app
 
 ## 📌 Project Overview
 
-This project uses Machine Learning to estimate residential property prices in Bengaluru. Users can enter house details through a Streamlit web interface and receive an estimated price.
+This project uses Machine Learning to estimate residential property prices in Bengaluru. Users can enter house details through a Streamlit web interface and receive an estimated price in Lakhs.
 
 ## 🛠️ Technologies Used
 
@@ -15,7 +19,7 @@ This project uses Machine Learning to estimate residential property prices in Be
 - Seaborn
 - Scikit-learn
 - Streamlit
-- Joblib
+- Pickle
 - Jupyter Notebook
 
 ## ⚙️ Project Workflow
@@ -24,38 +28,38 @@ This project uses Machine Learning to estimate residential property prices in Be
 2. Data Cleaning and Preprocessing
 3. Exploratory Data Analysis (EDA)
 4. Feature Engineering
-5. Feature Encoding and Scaling
+5. Feature Encoding
 6. Model Training
 7. Model Evaluation
-8. Model Saving using Joblib
+8. Model Saving using Pickle
 9. Streamlit Application Development
+10. Deployment on Streamlit Community Cloud
 
 ## 📊 Model Evaluation
 
-- R² Score: 66%
+- **R² Score: 76.86%**
 
-*Other evaluation metrics (MAE, MSE, RMSE) can be added after confirming their final values.*
+## ✨ Features
 
-## 🚀 Features
-
-- Enter Bengaluru property location.
-- Specify BHK and bathrooms.
-- Enter total square feet.
-- Get an estimated house price.
-- Interactive Streamlit interface.
+- Select from Bengaluru property locations
+- Specify BHK, bathrooms, and balcony
+- Enter total square feet
+- Get an estimated house price in Lakhs
+- Input validation for unrealistic combinations, such as a large BHK with a very small area
+- Interactive Streamlit interface
 
 ## 💻 Installation and Usage
 
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/arunkumarms26/-Bengaluru-House-Price-Prediction.git
 ```
 
 Navigate to the project folder:
 
 ```bash
-cd House_Price_Prediction
+cd -Bengaluru-House-Price-Prediction
 ```
 
 Install dependencies:
@@ -73,22 +77,20 @@ streamlit run app.py
 ## 📁 Project Structure
 
 ```text
-House_Price_Prediction/
+-Bengaluru-House-Price-Prediction/
 │
 ├── app.py
-├── model/
-│   └── saved_model.pkl
-├── notebooks/
-│   └── House_Price_Prediction.ipynb
+├── model.pkl
+├── bengaluru_house_prices.csv
+├── Predict_Houseprice.ipynb
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-*Update the folder and model filenames to match your actual project structure.*
-
 ## 👨‍💻 Author
 
-Arun Kumar
+**Arun Kumar**
 
 - GitHub: https://github.com/arunkumarms26
 - LinkedIn: https://www.linkedin.com/in/arunkumar-m-s-0b86a638a/
